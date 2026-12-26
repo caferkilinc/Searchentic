@@ -1,7 +1,8 @@
 # Never send secrets, local data or environments to the Docker build context
-.env
-.env.*
+**/.env
+**/.env.*
 !.env.example
+**/.streamlit/secrets.toml
 *.key
 *.pem
 .venv/

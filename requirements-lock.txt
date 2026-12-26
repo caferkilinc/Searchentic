@@ -63,7 +63,7 @@ pydantic-settings==2.16.3
 pydantic_core==2.50.5
 pydeck==0.9.3
 Pygments==2.21.0
-pypdf==7.1.1
+pypdf==7.4.2
 pytest==9.2.0
 pytest-cov==7.1.0
 python-dateutil==4.0.0
