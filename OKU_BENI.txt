@@ -1,0 +1,25 @@
+﻿SEARCHENTIC - KURULUM (Windows)
+
+1. Zip dosyasini kisa bir klasore cikarin. Ornek: C:\Searchentic
+   (Zip'in icinden calistirmayin.)
+2. Bilgisayarda Python 3.11 veya ustu olmali: https://www.python.org/downloads/
+   Kurarken "Add python.exe to PATH" kutusunu isaretleyin.
+3. calistir.bat dosyasina cift tiklayin.
+   Ilk acilista kutuphaneler kurulur (internet gerekir, 10-15 dakika surebilir).
+   Sonra tarayicida http://localhost:8501 acilir.
+
+API ANAHTARLARI
+- Pakette API anahtari yoktur. calistir.bat ilk acilista .env dosyasini olusturur.
+- Gercek arastirma icin .env dosyasini Not Defteri ile acip sunlari doldurun:
+    GOOGLE_API_KEY   (Gemini, aistudio.google.com)
+    TAVILY_API_KEY   (web aramasi, tavily.com)
+    GROQ_API_KEY     (istege bagli yedek model, console.groq.com)
+  Sonra uygulamayi kapatip yeniden acin.
+- Anahtar olmadan: Settings sayfasindan "mock" secin (demo modu, sonuclar ornektir).
+- .env dosyanizi kimseyle paylasmayin.
+
+KLASORLER
+- deliverables : son rapor (Word, PDF) ve sunum
+- docs         : mimari, ajanlar, ders baglantisi, demo rehberi
+- agents, workflows, tools, ui : uygulamanin kodu
+- Ayrintilar: README.md
