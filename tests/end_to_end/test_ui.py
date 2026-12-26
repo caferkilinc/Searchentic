@@ -84,6 +84,31 @@ def test_start_is_blocked_without_credentials_for_live_provider(monkeypatch) -> 
     assert any("No API key configured for `gemini`" in w.value for w in at.warning)
 
 
+def test_offline_demo_switch_never_uses_the_live_llm(monkeypatch) -> None:
+    """The switch alone must give a full demo run, even when Gemini is selected in Settings."""
+
+    def no_live_llm(*args, **kwargs):
+        raise AssertionError("a live LLM provider was created in demo mode")
+
+    monkeypatch.setattr("services.research_service.create_llm_provider", no_live_llm)
+    at = AppTest.from_file(APP_PATH, default_timeout=120)
+    at.session_state["ui_preferences"] = UIPreferences(
+        llm_provider="gemini", llm_model="gemini-3-flash-preview", default_depth="quick"
+    )
+    at.run()
+    at.switch_page("ui/pages/research.py").run()
+    at.text_area(key="research_query").input("Robotic grasping with tactile sensors").run()
+    at.toggle(key="research_offline").set_value(True).run()
+    assert any("no API calls" in i.value for i in at.info)
+    _start_and_finish(at)
+    _no_exceptions(at)
+
+    with get_session() as db:
+        stored = ResearchRepository(db).get_snapshot(at.session_state["current_research_id"])
+    assert stored is not None and stored.report is not None and stored.is_demo
+    assert stored.config["llm_provider"] == "mock"
+
+
 def test_benchmark_page_empty_and_with_demo_run(isolated_settings, tmp_path) -> None:
     at = _app().run()
     at.switch_page("ui/pages/benchmark.py").run()
