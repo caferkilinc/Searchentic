@@ -66,10 +66,11 @@ with st.sidebar:
     st.divider()
     st.caption("Active configuration")
     st.markdown(f"**LLM:** `{prefs.llm_provider}` / `{prefs.llm_model}`")
-    if settings.llm_fallback_provider and settings.llm_fallback_provider != prefs.llm_provider:
+    demo_mode = prefs.llm_provider == "mock" or prefs.offline_search
+    if not demo_mode and settings.llm_fallback_provider and settings.llm_fallback_provider != prefs.llm_provider:
         st.caption(f"Backup LLM: `{settings.llm_fallback_provider}` / `{settings.llm_fallback_model or 'default'}`")
-    if prefs.llm_provider == "mock" or prefs.offline_search:
-        st.badge("Demo mode: mock providers", icon=":material/science:", color="orange")
+    if demo_mode:
+        st.badge("Demo mode: no API calls", icon=":material/science:", color="orange")
     elif not creds["tavily"]:
         st.badge("TAVILY_API_KEY missing", icon=":material/warning:", color="red")
     else:
