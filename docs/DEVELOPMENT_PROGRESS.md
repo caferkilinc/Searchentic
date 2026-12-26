@@ -277,7 +277,6 @@ This document tracks incremental progress across all seven implementation phases
 - The name is set in the Aldrich font (Google Fonts, SIL Open Font License). The font file is served from `static/fonts`, so it also works offline; the sidebar logo contains the letters as outlines.
 - Internal identifiers keep the old name on purpose: the `researchai.db` database file, logger names and Docker service/volume names. Renaming the database would hide the existing research history.
 - **New logo** (magnifier with an agent network): `ui/assets/logo_light.png` and `logo_dark.png`, chosen by the active theme, plus `icon_*.png` for the collapsed sidebar and `favicon.png` for the browser tab. They replace `logo.svg` and `icon.svg`.
-- **Presentation and report renamed too:** `deliverables/Searchentic_Presentation.pptx` carries the new name and the logo on the title slide; the report has the new name and the logo at the top.
 
 ## Fully Turkish results (2026-12-14)
 - **Problem:** with "Report language: Türkçe" only the Writer knew the language. The other agents answered in English, and the labels, agent summaries and warnings were fixed English text.
@@ -303,13 +302,14 @@ This document tracks incremental progress across all seven implementation phases
 - **Same session:** the research ID, limits, duration and API usage continue; no second history entry is made. The model chosen in Settings is used, but demo and real data are never mixed.
 - **Checks:** continuing from each agent and from a second Critic round (`tests/integration/test_stop_research.py`), the UI test, and a browser check with mock providers. Not tried with real providers.
 
-## Submission files and stop fix (2026-12-18)
-- **Files:** `deliverables/Teslim/Searchentic_Final_Report.docx` (9 pages) and `Searchentic_Final_Presentation.pptx` (12 slides, no speaker notes). The copy with speaker notes is `deliverables/Searchentic_Presentation.pptx`.
+## Corrected figures and stop fix (2026-12-18)
 - **Corrected figures:** all 13 completed live runs are now reported (quick runs 25 s to 10 min, median 3 min; 12 of 13 with valid citations), 158 tests, 91% coverage.
 - **Fix:** when a run was stopped just as an agent finished, that agent's result could be lost. Queued results are now read before the run ends (`ResearchService._stream`).
 
 ## Second live Deep run (2026-12-18)
 - Session 43, solid-state batteries, Deep, real providers: 359.5 s, 33 web + 15 arXiv sources, 26 API calls, citations valid, Critic 78.
 - Gemini quota ran out; Groq's free tier (8,000 tokens per minute) rejected the Analysis calls of both extra rounds and the Writer call (error 413), so the report was assembled from the first analysis.
-- Report and deck updated to 14 live runs: `deliverables/Teslim/*_v2.*` are the files to submit.
-- Deck: two slides with real app screenshots (Deep session 28) added after slide 7; 14 slides in total. Submission copy: `deliverables/Teslim/Searchentic_Final_Presentation_v3.pptx`.
+
+## Offline demo search is now a full demo mode (2026-12-20)
+- The switch on the *New research* page replaced only the search, so the agents still used Gemini quota. It now also selects the mock LLM, like the mock provider in Settings (`ui/pages/research.py`).
+- Sidebar badge: "Demo mode: no API calls". New UI test: the switch never creates a live LLM provider.

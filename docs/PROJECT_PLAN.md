@@ -4,7 +4,7 @@
 
 - **Workspace path:** `<project folder>`
 - **Initial state:** Empty workspace directory (no pre-existing source files, no `.git` repository).
-- **Available runtime:** Python `3.14.2` (`<home>\AppData\Local\Programs\Python\Python314\python.exe`), `git` (`C:\Program Files\Git\cmd\git.exe`).
+- **Available runtime:** Python `3.14.2` (`python.exe`), `git` (`C:\Program Files\Git\cmd\git.exe`).
 - **Pre-installed global packages observed:** `pydantic 2.12.5`, `SQLAlchemy 2.0.45`, `httpx 0.28.1`, `requests 2.32.5`, `openai 2.11.0`, `google-generativeai 0.8.6`, `matplotlib 3.10.8`.
 - **Missing project dependencies to install in `.venv`:** `langgraph`, `langchain-core`, `langchain-google-genai`, `langchain-openai`, `langchain-groq`, `langchain-ollama`, `tavily-python`, `arxiv`, `streamlit`, `reportlab`, `plotly`, `python-dotenv`, `pytest`, `tenacity` (or built-in retry/backoff), `pydantic-settings`.
 - **Environment credentials check:** `GOOGLE_API_KEY`, `GEMINI_API_KEY`, `TAVILY_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`, and `OLLAMA_BASE_URL` are not currently set in the environment.

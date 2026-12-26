@@ -118,5 +118,5 @@ Results are also stored in the database, so the Benchmark page can show them and
 
 ## 9. Results
 
-No live benchmark has been run yet, because no API keys are configured. This section stays empty
-until a real run (`--allow-live`) is completed. Mock runs must not be reported here.
+No live benchmark has been run yet: it needs about 24 runs (12 questions, two systems), more than the
+free Gemini quota allows. This section stays empty until a real run (`--allow-live`) is completed. Mock runs must not be reported here.

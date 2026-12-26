@@ -144,7 +144,8 @@ with st.container(border=True, key="ask_card"):
             value=prefs.offline_search or prefs.llm_provider == "mock",
             disabled=prefs.llm_provider == "mock",
             key="research_offline",
-            help="Uses built-in sample results instead of real search: no API calls, results are not real research.",
+            help="Runs the whole research offline, like the mock provider in Settings: sample sources and sample "
+                 "AI answers, no API calls. Results are not real research.",
         )
 
     # Step 2: optional per-run overrides of the research mode profile
@@ -163,10 +164,11 @@ with st.container(border=True, key="ask_card"):
 
     # Step 3: check credentials before allowing a live run
     problems: list[str] = []
-    uses_mock_llm = prefs.llm_provider == "mock"
-    if not creds.get(prefs.llm_provider, False):
+    # Demo mode is all or nothing: the switch also replaces the LLM, so it never uses API quota
+    demo_mode = offline_search or prefs.llm_provider == "mock"
+    if not demo_mode and not creds.get(prefs.llm_provider, False):
         problems.append(f"No API key configured for `{prefs.llm_provider}`. Add it to `.env` or choose another provider in Settings.")
-    if not uses_mock_llm and not offline_search and not creds["tavily"]:
+    if not demo_mode and not creds["tavily"]:
         problems.append("`TAVILY_API_KEY` is missing: enable *Offline demo search* or add the key to `.env`.")
 
     clean_query = (query or "").strip()
@@ -181,17 +183,19 @@ with st.container(border=True, key="ask_card"):
 
 for problem in problems:
     st.warning(problem, icon=":material/key_off:")
-if uses_mock_llm:
+if demo_mode:
+    how = ("Configure a real provider in Settings" if prefs.llm_provider == "mock"
+           else "Switch off *Offline demo search*")
     st.info("Demo mode: the mock LLM and mock search produce synthetic results (no API calls). "
-            "Configure a real provider in Settings for actual research.", icon=":material/science:")
+            f"{how} for actual research.", icon=":material/science:")
 
 # Step 4: start the workflow in the background, so the page stays usable and can stop it
 if start:
     components = build_research_components(
         settings,
-        provider=prefs.llm_provider,
-        model=prefs.llm_model,
-        use_mock_search=offline_search,
+        provider="mock" if demo_mode else prefs.llm_provider,
+        model=None if demo_mode else prefs.llm_model,
+        use_mock_search=demo_mode,
         include_openalex=prefs.include_openalex,
     )
     config = build_research_config(

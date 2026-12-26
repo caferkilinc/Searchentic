@@ -85,7 +85,7 @@ with st.form("preferences"):
     include_openalex = c2.toggle("Also search OpenAlex", value=prefs.include_openalex,
                                  help="Adds peer-reviewed metadata from OpenAlex alongside arXiv preprints.")
     offline = c3.toggle("Offline demo search", value=prefs.offline_search,
-                        help="Use mock search results (no Tavily/arXiv calls).")
+                        help="New research starts in demo mode: sample sources and sample AI answers, no API calls.")
 
     saved = st.form_submit_button("Save preferences", type="primary", icon=":material/save:")
 
